@@ -10,6 +10,11 @@ LINE = 'I asked my AI to remind me to drink water; it returned a hydration strat
 CAP = 140
 
 
+# Revision guard: the gate caps this entry at 140 characters, one line.
+assert "\n" not in LINE, "entry must stay a single line"
+assert LINE.strip() == LINE, "no padding around the line"
+
+
 def main():
     assert 1 <= len(LINE) <= CAP, f"line is {len(LINE)} chars, cap {CAP}"
     os.makedirs("/output", exist_ok=True)
